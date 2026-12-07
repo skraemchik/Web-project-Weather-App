@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf3ff">
+  <title>Ауа — погода Кыргызстана</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Ауа, главная"><span class="brand-icon">☀</span><span>ауа<span class="brand-dot">.</span></span></a>
+      <nav class="nav"><a class="active" href="#today">Сегодня</a><a href="#forecast">Прогноз</a><a href="#regions">Регионы</a></nav>
+      <div class="tools"><button class="unit-toggle" id="unitToggle" aria-label="Переключить единицы температуры"><span class="selected">°C</span><span>°F</span></button><button class="theme-button" id="themeToggle" aria-label="Переключить тему">☾</button><button class="menu-button" id="menuToggle" aria-label="Открыть меню">☰</button></div>
+    </header>
+    <main id="top">
+      <section class="hero" id="today">
+        <div class="hero-copy"><p class="eyebrow"><span class="live-dot"></span>ВАША ПОГОДА СЕГОДНЯ</p><h1 id="greeting">Погода подскажет,<br>как одеться.</h1><p class="hero-sub">Точный прогноз для вашего дня</p>
+          <form class="search" id="searchForm"><span>⌕</span><input id="cityInput" value="Бишкек" aria-label="Введите город" autocomplete="off"><button type="submit">Найти</button></form>
+          <div class="location-line"><span>⌖</span><span id="locationName">Бишкек, Кыргызстан</span><span class="updated" id="updatedAt"></span></div>
+        </div>
+        <div class="hero-art"><div class="sun-halo"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="snowman"><div class="hat"></div><div class="head"><i></i><i></i><b></b></div><div class="body"><i></i><i></i><i></i></div><div class="scarf"></div></div><div class="snowflake flake-a">✳</div><div class="snowflake flake-b">✳</div><div class="snowflake flake-c">✳</div><div class="weather-tag">☃ <span id="artWeather">Зимнее настроение</span></div></div>
+        <div class="temperature-card"><div><span class="temp-label">СЕЙЧАС</span><div class="temperature"><span id="currentTemp">—</span><sup id="unitMark">°C</sup></div><p class="condition" id="conditionText">Загружаем прогноз…</p></div><div class="outfit"><span class="outfit-icon" id="outfitIcon">🧣</span><span id="outfitText">Смотрим погоду</span></div></div>
+        <div class="weather-stats"><div class="stat"><span class="stat-icon">💧</span><span class="stat-name">Влажность</span><b id="humidity">—</b></div><div class="stat"><span class="stat-icon">↗</span><span class="stat-name">Ветер</span><b id="wind">—</b></div><div class="stat"><span class="stat-icon">☂</span><span class="stat-name">Осадки</span><b id="rain">—</b></div></div>
+      </section>
+      <section class="forecast-section" id="forecast"><div class="section-heading"><div><p class="eyebrow">НЕБОЛЬШОЙ ПЛАН НАПЕРЁД</p><h2>Ближайшие дни</h2></div><span class="section-note">Прогноз на 5 дней</span></div><div class="forecast-list" id="forecastList"><div class="loading">Получаем прогноз…</div></div></section>
+      <section class="regions-section" id="regions"><div class="section-heading"><div><p class="eyebrow">ПО КАРТЕ КЫРГЫЗСТАНА</p><h2>Погода в регионах</h2></div><span class="section-note">Нажмите на город, чтобы узнать подробнее</span></div><div class="region-grid" id="regionGrid"></div></section>
+      <section class="tip"><div class="tip-icon" id="tipIcon">✦</div><div><p class="eyebrow">СОВЕТ ОТ АУА</p><p id="tipText">Одевайтесь по погоде и пусть день будет хорошим.</p></div><span class="tip-sparkle">✳</span></section>
+    </main>
+    <footer><span class="brand small"><span class="brand-icon">☀</span><span>ауа<span class="brand-dot">.</span></span></span><span>С теплом о погоде в Кыргызстане</span><span>Данные: Open‑Meteo</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
+
